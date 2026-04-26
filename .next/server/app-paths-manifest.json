@@ -1,8 +1,0 @@
-{
-  "/page": "app/page.js",
-  "/dashboard/insights/page": "app/dashboard/insights/page.js",
-  "/dashboard/transactions/page": "app/dashboard/transactions/page.js",
-  "/dashboard/analytics/page": "app/dashboard/analytics/page.js",
-  "/dashboard/page": "app/dashboard/page.js",
-  "/dashboard/categories/page": "app/dashboard/categories/page.js"
-}
