@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { useDashboard, useCategories } from '../../_lib/store'
 import { uid } from '../../_lib/utils'
 import { Transaction } from '../../_lib/types'
@@ -8,6 +9,7 @@ import { Transaction } from '../../_lib/types'
 export default function QuickAdd({ onSuccess }: { onSuccess?: () => void }) {
   const { dispatch } = useDashboard()
   const categories = useCategories()
+  const t = useTranslations('quickAdd')
   const [type, setType] = useState<'income' | 'expense'>('expense')
   const [amount, setAmount] = useState('')
   const [catId, setCatId] = useState('')
@@ -21,9 +23,9 @@ export default function QuickAdd({ onSuccess }: { onSuccess?: () => void }) {
   function submit(e: React.FormEvent) {
     e.preventDefault()
     const amt = parseFloat(amount)
-    if (!amount || isNaN(amt) || amt <= 0) return setError('Enter a valid amount')
-    if (!catId) return setError('Pick a category')
-    if (!desc.trim()) return setError('Add a description')
+    if (!amount || isNaN(amt) || amt <= 0) return setError(t('invalidAmount'))
+    if (!catId) return setError(t('pickCategory'))
+    if (!desc.trim()) return setError(t('addDescription'))
 
     dispatch({
       type: 'ADD_TRANSACTION',
@@ -35,7 +37,6 @@ export default function QuickAdd({ onSuccess }: { onSuccess?: () => void }) {
         source: 'manual',
       } as Transaction,
     })
-
     setDone(true)
     setAmount(''); setDesc(''); setCatId(''); setError('')
     setTimeout(() => { setDone(false); onSuccess?.() }, 1600)
@@ -43,42 +44,36 @@ export default function QuickAdd({ onSuccess }: { onSuccess?: () => void }) {
 
   return (
     <form onSubmit={submit} className="space-y-3">
-      {/* Type */}
       <div className="grid grid-cols-2 gap-1 p-1 bg-[#090912] rounded-xl border border-[#1a1a2a]">
-        {(['expense', 'income'] as const).map(t => (
-          <button key={t} type="button" onClick={() => { setType(t); setCatId('') }}
+        {(['expense', 'income'] as const).map(tp => (
+          <button key={tp} type="button" onClick={() => { setType(tp); setCatId('') }}
             className={`py-2 rounded-lg text-sm font-semibold transition-all ${
-              type === t
-                ? t === 'expense' ? 'bg-red-500/18 text-red-400' : 'bg-emerald-500/18 text-emerald-400'
+              type === tp
+                ? tp === 'expense' ? 'bg-red-500/18 text-red-400' : 'bg-emerald-500/18 text-emerald-400'
                 : 'text-slate-600 hover:text-slate-400'
-            }`}
-          >
-            {t === 'expense' ? '− Expense' : '+ Income'}
+            }`}>
+            {tp === 'expense' ? t('expense') : t('income')}
           </button>
         ))}
       </div>
 
-      {/* Amount */}
       <div className="relative">
         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm font-bold pointer-events-none">$</span>
-        <input type="number" min="0.01" step="0.01" placeholder="0.00"
+        <input type="number" min="0.01" step="0.01" placeholder={t('amountPlaceholder')}
           value={amount} onChange={e => { setAmount(e.target.value); setError('') }}
           className="w-full bg-[#090912] border border-[#1a1a2a] focus:border-indigo-500/50 rounded-xl pl-8 pr-4 py-3 text-white text-sm placeholder:text-slate-700 outline-none transition-colors" />
       </div>
 
-      {/* Description */}
-      <input type="text" placeholder="Description"
+      <input type="text" placeholder={t('descPlaceholder')}
         value={desc} onChange={e => { setDesc(e.target.value); setError('') }}
         className="w-full bg-[#090912] border border-[#1a1a2a] focus:border-indigo-500/50 rounded-xl px-4 py-3 text-white text-sm placeholder:text-slate-700 outline-none transition-colors" />
 
-      {/* Category */}
       <select value={catId} onChange={e => { setCatId(e.target.value); setError('') }}
         className="w-full bg-[#090912] border border-[#1a1a2a] focus:border-indigo-500/50 rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors appearance-none">
-        <option value="">Category…</option>
+        <option value="">{t('categoryPlaceholder')}</option>
         {cats.map(c => <option key={c.id} value={c.id}>{c.icon} {c.name}</option>)}
       </select>
 
-      {/* Date */}
       <input type="date" value={date} onChange={e => setDate(e.target.value)}
         className="w-full bg-[#090912] border border-[#1a1a2a] focus:border-indigo-500/50 rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors" />
 
@@ -91,9 +86,8 @@ export default function QuickAdd({ onSuccess }: { onSuccess?: () => void }) {
             : type === 'expense'
             ? 'bg-red-500/12 hover:bg-red-500/20 text-red-400 border border-red-500/20 hover:shadow-lg hover:shadow-red-500/10'
             : 'bg-emerald-500/12 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/10'
-        }`}
-      >
-        {done ? '✓ Logged!' : `Log ${type}`}
+        }`}>
+        {done ? t('logged') : type === 'expense' ? t('logExpense') : t('logIncome')}
       </button>
     </form>
   )
