@@ -2,20 +2,20 @@ import { Category, Transaction, Goal, RecurringRule, AppSettings } from './types
 import { uid } from './utils'
 
 export const DEFAULT_CATEGORIES: Category[] = [
-  { id: 'cat-sales',      name: 'Sales',          icon: '💰', type: 'income',  color: '#10b981' },
-  { id: 'cat-services',   name: 'Services',        icon: '🛠', type: 'income',  color: '#6366f1' },
-  { id: 'cat-freelance',  name: 'Freelance',       icon: '💻', type: 'income',  color: '#8b5cf6' },
-  { id: 'cat-invest',     name: 'Investments',     icon: '📈', type: 'income',  color: '#06b6d4' },
-  { id: 'cat-rent-in',    name: 'Rent Income',     icon: '🏠', type: 'income',  color: '#f59e0b' },
-  { id: 'cat-rent',       name: 'Office Rent',     icon: '🏢', type: 'expense', color: '#ef4444', budget: 2000 },
-  { id: 'cat-salaries',   name: 'Salaries',        icon: '👥', type: 'expense', color: '#f97316', budget: 8000 },
-  { id: 'cat-marketing',  name: 'Marketing',       icon: '📣', type: 'expense', color: '#ec4899', budget: 1500 },
-  { id: 'cat-software',   name: 'Software/SaaS',   icon: '⚙️',  type: 'expense', color: '#a78bfa', budget: 500  },
-  { id: 'cat-utilities',  name: 'Utilities',       icon: '⚡', type: 'expense', color: '#fbbf24', budget: 300  },
-  { id: 'cat-travel',     name: 'Travel',          icon: '✈️',  type: 'expense', color: '#38bdf8' },
-  { id: 'cat-supplies',   name: 'Supplies',        icon: '📦', type: 'expense', color: '#84cc16' },
-  { id: 'cat-tax',        name: 'Taxes & Fees',    icon: '🧾', type: 'expense', color: '#f43f5e' },
-  { id: 'cat-misc',       name: 'Miscellaneous',   icon: '🔖', type: 'both',    color: '#94a3b8' },
+  { id: 'cat-sales',      name: 'Sales',          icon: 'dollar',      type: 'income',  color: '#10b981' },
+  { id: 'cat-services',   name: 'Services',        icon: 'tool',        type: 'income',  color: '#6366f1' },
+  { id: 'cat-freelance',  name: 'Freelance',       icon: 'code',        type: 'income',  color: '#8b5cf6' },
+  { id: 'cat-invest',     name: 'Investments',     icon: 'trending-up', type: 'income',  color: '#06b6d4' },
+  { id: 'cat-rent-in',    name: 'Rent Income',     icon: 'home',        type: 'income',  color: '#f59e0b' },
+  { id: 'cat-rent',       name: 'Office Rent',     icon: 'building',    type: 'expense', color: '#ef4444', budget: 2000 },
+  { id: 'cat-salaries',   name: 'Salaries',        icon: 'users',       type: 'expense', color: '#f97316', budget: 8000 },
+  { id: 'cat-marketing',  name: 'Marketing',       icon: 'megaphone',   type: 'expense', color: '#ec4899', budget: 1500 },
+  { id: 'cat-software',   name: 'Software/SaaS',   icon: 'settings',    type: 'expense', color: '#a78bfa', budget: 500  },
+  { id: 'cat-utilities',  name: 'Utilities',       icon: 'bolt',        type: 'expense', color: '#fbbf24', budget: 300  },
+  { id: 'cat-travel',     name: 'Travel',          icon: 'plane',       type: 'expense', color: '#38bdf8' },
+  { id: 'cat-supplies',   name: 'Supplies',        icon: 'box',         type: 'expense', color: '#84cc16' },
+  { id: 'cat-tax',        name: 'Taxes & Fees',    icon: 'receipt',     type: 'expense', color: '#f43f5e' },
+  { id: 'cat-misc',       name: 'Miscellaneous',   icon: 'grid',        type: 'both',    color: '#94a3b8' },
 ]
 
 function daysAgo(n: number): string {
@@ -74,7 +74,7 @@ export const SEED_TRANSACTIONS: Transaction[] = [
   { id: uid(), type: 'expense', amount: 750,   categoryId: 'cat-marketing', description: 'Marketing spend',           date: monthsAgo(3, 12), source: 'telegram' },
   { id: uid(), type: 'expense', amount: 480,   categoryId: 'cat-supplies',  description: 'Office refurb items',       date: monthsAgo(3, 22), source: 'manual'   },
 
-  // ── 4–5 months ago (lighter) ───────────────────────────
+  // ── 4–5 months ago ─────────────────────────────────────
   { id: uid(), type: 'income',  amount: 7900,  categoryId: 'cat-sales',     description: 'Sales revenue',             date: monthsAgo(4, 10), source: 'telegram' },
   { id: uid(), type: 'income',  amount: 2100,  categoryId: 'cat-freelance', description: 'App design contract',       date: monthsAgo(4, 18), source: 'manual'   },
   { id: uid(), type: 'expense', amount: 2000,  categoryId: 'cat-rent',      description: 'Office rent',               date: monthsAgo(4,  2), source: 'telegram' },
@@ -87,16 +87,16 @@ export const SEED_TRANSACTIONS: Transaction[] = [
 ]
 
 export const SEED_GOALS: Goal[] = [
-  { id: 'goal-1', name: 'Emergency Fund',      targetAmount: 25000, currentAmount: 14200, icon: '🛡',  color: '#6366f1' },
-  { id: 'goal-2', name: 'New Equipment',       targetAmount: 8000,  currentAmount: 5400,  icon: '🖥',  color: '#10b981' },
-  { id: 'goal-3', name: 'Marketing Budget Q3', targetAmount: 5000,  currentAmount: 1200,  icon: '📣', color: '#f59e0b' },
+  { id: 'goal-1', name: 'Emergency Fund',      targetAmount: 25000, currentAmount: 14200, icon: 'shield',   color: '#6366f1' },
+  { id: 'goal-2', name: 'New Equipment',       targetAmount: 8000,  currentAmount: 5400,  icon: 'monitor',  color: '#10b981' },
+  { id: 'goal-3', name: 'Marketing Budget Q3', targetAmount: 5000,  currentAmount: 1200,  icon: 'megaphone',color: '#f59e0b' },
 ]
 
 export const SEED_RECURRING: RecurringRule[] = [
-  { id: 'rec-1', name: 'Office Rent',       type: 'expense', amount: 2000, categoryId: 'cat-rent',     frequency: 'monthly', startDate: monthsAgo(6, 1), active: true },
-  { id: 'rec-2', name: 'Team Salaries',     type: 'expense', amount: 7500, categoryId: 'cat-salaries', frequency: 'monthly', startDate: monthsAgo(6, 3), active: true },
-  { id: 'rec-3', name: 'Vercel Pro',        type: 'expense', amount: 119,  categoryId: 'cat-software', frequency: 'monthly', startDate: monthsAgo(3, 7), active: true },
-  { id: 'rec-4', name: 'Consulting Retainer', type: 'income', amount: 2600, categoryId: 'cat-services', frequency: 'monthly', startDate: monthsAgo(4, 10), active: true },
+  { id: 'rec-1', name: 'Office Rent',         type: 'expense', amount: 2000, categoryId: 'cat-rent',     frequency: 'monthly', startDate: monthsAgo(6, 1),  active: true },
+  { id: 'rec-2', name: 'Team Salaries',       type: 'expense', amount: 7500, categoryId: 'cat-salaries', frequency: 'monthly', startDate: monthsAgo(6, 3),  active: true },
+  { id: 'rec-3', name: 'Vercel Pro',          type: 'expense', amount: 119,  categoryId: 'cat-software', frequency: 'monthly', startDate: monthsAgo(3, 7),  active: true },
+  { id: 'rec-4', name: 'Consulting Retainer', type: 'income',  amount: 2600, categoryId: 'cat-services', frequency: 'monthly', startDate: monthsAgo(4, 10), active: true },
 ]
 
 export const DEFAULT_SETTINGS: AppSettings = {
